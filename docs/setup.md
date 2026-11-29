@@ -49,7 +49,7 @@ Open [http://127.0.0.1:6080](http://127.0.0.1:6080), click **Open desktop**, and
 
 3. On your computer, open [http://127.0.0.1:6080](http://127.0.0.1:6080), click **Open desktop**, and enter the access code from the server.
 
-SSH authenticates the remote connection and encrypts traffic between your computer and the server. Keep the published browser port bound to the host's loopback address. The workspace access code is an additional desktop prompt.
+SSH authenticates the remote connection and encrypts traffic between your computer and the server. Keep the published browser port bound to the host's loopback address. The workspace access code is an additional desktop prompt. Open the desktop from its loopback URL in the browser. The WebSocket gateway requires the browser origin to match that loopback address and port.
 
 ## Configure the port and resolution
 
@@ -112,6 +112,8 @@ docker compose exec -T desktop cat /var/lib/cirrus/vnc-code
 `docker compose down -v` deletes both named volumes, including the desktop home and access code. Use it only when intentionally resetting a workspace.
 
 ## Troubleshoot a connection
+
+On the Cirrus Desk start page, open **Workspace assistants** and select **Connection check** to check whether the noVNC page is reachable. Use **Open desktop** to test the desktop session and access code.
 
 | Symptom | What to check |
 | --- | --- |

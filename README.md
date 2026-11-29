@@ -2,9 +2,9 @@
 
 ![Cirrus Desk. Your Linux desktop in a browser. Debian, XFCE, and noVNC.](docs/assets/banner.svg)
 
-Cirrus Desk is a self-hosted Debian desktop for the browser. Use the XFCE dock to open real Linux apps, run commands on your server, and keep your projects in a persistent workspace.
+Cirrus Desk is an open-source, self-hosted Linux desktop for the browser, built on Debian, XFCE, and noVNC. Use the XFCE dock to open real Linux apps, run commands on your server, and keep your projects in a persistent workspace.
 
-[**Setup guide**](docs/setup.md) · [Remote access](docs/setup.md#remote-setup-over-ssh) · [Troubleshooting](docs/setup.md#troubleshoot-a-connection) · [MIT License](LICENSE)
+[**Setup guide**](docs/setup.md) · [Remote access](docs/setup.md#remote-setup-over-ssh) · [Troubleshooting](docs/setup.md#troubleshoot-a-connection) · [Security](SECURITY.md) · [MIT License](LICENSE)
 
 ## See the workflow
 
@@ -21,6 +21,7 @@ Cirrus Desk is a self-hosted Debian desktop for the browser. Use the XFCE dock t
 | Developer tools | Git, Python, build tools, and a regular Linux shell |
 | Storage | Persistent home directory at `/home/cirrus` |
 | Access | noVNC in the browser, with SSH forwarding for remote hosts |
+| Browser assistants | Setup instructions, a noVNC reachability check, and an access-security checklist |
 
 ## Quick start
 

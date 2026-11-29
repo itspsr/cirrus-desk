@@ -28,7 +28,7 @@ def send_vnc_frame(connection, payload):
     connection.sendall(bytes([0x82, 0x80 | len(payload)]) + mask + masked)
 
 
-def check_rfb(port, path):
+def check_rfb(port, path, origin, expected_status):
     key = base64.b64encode(os.urandom(16)).decode("ascii")
     accept = base64.b64encode(
         hashlib.sha1((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()).digest()
@@ -39,7 +39,8 @@ def check_rfb(port, path):
             (
                 f"GET {path} HTTP/1.1\r\n"
                 f"Host: 127.0.0.1:{port}\r\n"
-                "Upgrade: websocket\r\n"
+                + (f"Origin: {origin}\r\n" if origin is not None else "")
+                + "Upgrade: websocket\r\n"
                 "Connection: Upgrade\r\n"
                 f"Sec-WebSocket-Key: {key}\r\n"
                 "Sec-WebSocket-Version: 13\r\n"
@@ -50,8 +51,10 @@ def check_rfb(port, path):
 
         with connection.makefile("rb") as stream:
             status = stream.readline().decode("ascii").split()
-            if len(status) < 2 or status[1] != "101":
-                raise RuntimeError(f"WebSocket upgrade failed: {' '.join(status)}")
+            if len(status) < 2 or status[1] != expected_status:
+                raise RuntimeError(f"Expected HTTP {expected_status}, got {' '.join(status)}")
+            if expected_status != "101":
+                return
 
             headers = {}
             for line in stream:
@@ -75,5 +78,9 @@ def check_rfb(port, path):
 
 
 if __name__ == "__main__":
-    check_rfb(int(sys.argv[1]), sys.argv[2])
+    port = int(sys.argv[1])
+    path = sys.argv[2]
+    check_rfb(port, path, "https://untrusted.example", "403")
+    check_rfb(port, path, None, "403")
+    check_rfb(port, path, f"http://127.0.0.1:{port}", "101")
     print("Browser WebSocket reaches a VNC session that requires authentication.")

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cirrus Desk | Open-source, self-hosted Linux desktop in a browser</title>
+  <meta name="description" content="Run a self-hosted Debian and XFCE desktop in your browser with Docker Compose, noVNC, SSH forwarding, and persistent storage. Read the open-source Cirrus Desk setup guide.">
+  <link rel="canonical" href="https://itspsr.github.io/cirrus-desk/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cirrus Desk | Your Linux desktop in a browser">
+  <meta property="og:description" content="An open-source Debian and XFCE workspace with noVNC, Docker Compose, and persistent storage.">
+  <meta property="og:url" content="https://itspsr.github.io/cirrus-desk/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cirrus Desk | Your Linux desktop in a browser">
+  <meta name="twitter:description" content="An open-source, self-hosted Debian desktop with XFCE, noVNC, and Docker Compose.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Cirrus Desk",
+      "description": "An open-source, self-hosted Debian and XFCE desktop accessible through a web browser.",
+      "url": "https://itspsr.github.io/cirrus-desk/",
+      "image": "https://itspsr.github.io/cirrus-desk/assets/banner.svg",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "license": "https://spdx.org/licenses/MIT.html"
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #0a1324; color: #f3f8ff; }
+    body { margin: 0; }
+    main { max-width: 66rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    header img { width: 3.2rem; height: 3.2rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5rem); letter-spacing: -.075em; margin: .4rem 0; line-height: 1.05; }
+    h2 { margin-bottom: .35rem; }
+    p { color: #c6dbe8; max-width: 65ch; line-height: 1.65; }
+    nav { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 2rem; }
+    a { color: #a1eadd; }
+    nav a { display: inline-block; padding: .7rem 1rem; border-radius: .7rem; border: 1px solid #42637e; font-weight: 700; text-decoration: none; }
+    nav a:first-child { color: #102039; background: #a1eadd; border-color: #a1eadd; }
+    a:focus-visible { outline: 3px solid #f3f8ff; outline-offset: 4px; }
+    .cover { width: 100%; height: auto; border-radius: 1.15rem; }
+    section { margin: 1.8rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="assets/logo.svg" alt="" width="52" height="52">
+      <h1>Cirrus Desk</h1>
+      <p>Run a self-hosted Linux desktop in your browser. Cirrus Desk packages Debian, XFCE, and noVNC into a Docker Compose workspace with persistent storage.</p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/itspsr/cirrus-desk/blob/main/docs/setup.md">Read the setup guide</a>
+        <a href="https://github.com/itspsr/cirrus-desk">View source on GitHub</a>
+      </nav>
+    </header>
+    <img class="cover" src="assets/banner.svg" width="1200" height="445" alt="Illustration of the Cirrus Desk remote Linux desktop with an XFCE dock and terminal">
+    <section>
+      <h2>Browser-based Linux remote desktop</h2>
+      <p>Open XFCE apps, manage workspace files, and run Git or Python from a Linux terminal. Your apps run on the Docker host. Your home directory persists when the container is replaced.</p>
+    </section>
+    <section>
+      <h2>Self-host with Docker Compose and SSH</h2>
+      <p>Deploy one desktop workspace on a Linux machine you control. Connect locally or forward the loopback browser port over an authenticated SSH tunnel. Open the browser client and enter the workspace access code to reach your desktop.</p>
+    </section>
+    <p><a href="https://github.com/itspsr/cirrus-desk/blob/main/LICENSE">MIT license</a></p>
+  </main>
+</body>
+</html>
