@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Cirrus Desk</title>
+  <defs>
+    <linearGradient id="tile" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#1d3955"/>
+      <stop offset="1" stop-color="#0b1528"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="92" height="92" rx="24" fill="url(#tile)" stroke="#52768d" stroke-width="2"/>
+  <path d="M26 54h40a10 10 0 0 0 0-20h-4a15 15 0 0 0-28-3 12 12 0 0 0-8 23Z"
+        fill="none" stroke="#a1eadd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m36 40 5 4-5 4m11 0h8M33 68h30" fill="none" stroke="#eff9ff"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

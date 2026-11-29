@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" role="img" aria-labelledby="title description">
+  <title id="title">Connect to Cirrus Desk</title>
+  <desc id="description">The browser reaches a server loopback port through SSH. noVNC connects to the private XFCE desktop.</desc>
+  <rect x="1" y="1" width="958" height="208" rx="20" fill="#0e1b2d" stroke="#3b526a"/>
+  <g fill="#182c43" stroke="#466881">
+    <rect x="32" y="39" width="244" height="132" rx="15"/>
+    <rect x="358" y="39" width="244" height="132" rx="15"/>
+    <rect x="684" y="39" width="244" height="132" rx="15"/>
+  </g>
+  <g stroke="#a1eadd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M291 106h51m-7-6 7 6-7 6M617 106h51m-7-6 7 6-7 6"/>
+    <rect x="139" y="59" width="30" height="23" rx="4"/><path d="M139 66h30"/>
+    <rect x="466" y="67" width="28" height="17" rx="4"/><path d="M473 67v-5a7 7 0 0 1 14 0v5"/>
+    <rect x="791" y="57" width="30" height="22" rx="4"/><path d="M806 79v5m-8 0h16"/>
+  </g>
+  <g text-anchor="middle" font-family="Inter, system-ui, sans-serif">
+    <g fill="#f3f8ff" font-weight="700" font-size="21">
+      <text x="154" y="119">Browser</text><text x="480" y="119">SSH tunnel</text><text x="806" y="119">Linux desktop</text>
+    </g>
+    <g fill="#bdcfdf" font-size="15">
+      <text x="154" y="145">127.0.0.1:6080</text><text x="480" y="145">Server loopback</text><text x="806" y="145">noVNC → XFCE</text>
+    </g>
+  </g>
+</svg>

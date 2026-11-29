@@ -1,53 +1,48 @@
 # Cirrus Desk
 
-Cirrus Desk is a self-hosted Linux desktop you can open in your browser. It runs Debian and XFCE in a container, with a top bar, a centered dock, and an original desktop theme. Open a terminal, browse folders, edit files, or work on Git and Python projects. Terminal commands and desktop apps run on the server.
+![Cirrus Desk. Your Linux desktop in a browser. Debian, XFCE, and noVNC.](docs/assets/banner.svg)
 
-## Start your workspace
+Cirrus Desk is a self-hosted Debian desktop for the browser. Use the XFCE dock to open real Linux apps, run commands on your server, and keep your projects in a persistent workspace.
 
-Use a Linux server with SSH access, [Docker Engine 28 or later](https://docs.docker.com/engine/network/port-publishing/), and Docker Compose v2. On the server, open the project directory and run:
+[**Setup guide**](docs/setup.md) · [Remote access](docs/setup.md#remote-setup-over-ssh) · [Troubleshooting](docs/setup.md#troubleshoot-a-connection) · [MIT License](LICENSE)
+
+## See the workflow
+
+![Animated walkthrough showing the Open desktop button, the noVNC password prompt, and the Linux terminal running pwd.](docs/assets/demo.gif)
+
+*Illustrated walkthrough of opening the workspace and using its terminal.*
+
+## What you get
+
+| Feature | Included |
+| --- | --- |
+| Desktop | XFCE top bar, centered dock, and an original wallpaper and theme |
+| Apps | Firefox, Thunar, Mousepad, XFCE Terminal, application finder, and settings |
+| Developer tools | Git, Python, build tools, and a regular Linux shell |
+| Storage | Persistent home directory at `/home/cirrus` |
+| Access | noVNC in the browser, with SSH forwarding for remote hosts |
+
+## Quick start
+
+On a Linux host with Docker Engine 28+ and Compose v2, run:
 
 ```sh
-docker compose up -d --build
+git clone https://github.com/itspsr/cirrus-desk.git
+cd cirrus-desk
+docker compose up --build --detach --wait --wait-timeout 90
 docker compose exec -T desktop cat /var/lib/cirrus/vnc-code
 ```
 
-From the computer running your browser, open an SSH tunnel and leave it running. Replace the example username and hostname with your SSH login.
+If your browser is on the same computer, open [http://127.0.0.1:6080](http://127.0.0.1:6080). Click **Open desktop** and enter the displayed access code. For a remote server, follow the [SSH tunnel setup](docs/setup.md#remote-setup-over-ssh) first.
 
-```sh
-ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:6080:127.0.0.1:6080 you@your-server
-```
+![How a local browser reaches Cirrus Desk through SSH and the host loopback port.](docs/assets/connection.svg)
 
-Open [http://127.0.0.1:6080](http://127.0.0.1:6080) in your browser. Click **Open desktop** and enter the VNC code from the first step. When Docker is on the same computer as your browser, skip the SSH tunnel.
-
-## Work in Cirrus Desk
-
-- Open **Files** to manage the workspace and **Terminal** to run Linux commands.
-- Store projects under `/home/cirrus`. Docker preserves that directory in a named volume when the container is recreated.
-- Transfer files to your server over SSH. To import a folder named `project` from the current directory, run `tar -cf - project | docker compose exec -T desktop tar -xf - -C /home/cirrus`. To export it, run `docker compose exec -T desktop tar -cf - -C /home/cirrus project > project.tar`.
-- Add system packages to the Dockerfile and rebuild. For Python projects, create a virtual environment under your home directory with `python3 -m venv .venv`.
-
-## Deployment model
-
-One Compose deployment provides one desktop session and one persistent home directory. Deploy separate instances for separate workspaces. The desktop runs as an unprivileged user. The browser port binds to the host's loopback address and SSH authenticates and encrypts remote access. Keep port 6080 private and use your SSH account to control access. The VNC code provides an additional prompt inside the tunnel.
-
-The server supplies CPU, memory, disk space, and network access. USB passthrough, GPU acceleration, audio streaming, and multi-tenant account management are outside this version's scope.
-
-## Operate the service
-
-| Task | Command |
-|---|---|
-| See container status | `docker compose ps` |
-| Follow logs | `docker compose logs -f desktop` |
-| Stop the workspace | `docker compose down` |
-| Rebuild from the current base image | `docker compose build --pull && docker compose up -d` |
-| Change desktop resolution | `CIRRUS_GEOMETRY=1920x1080 docker compose up -d` |
-
-Back up important files before changing the volume configuration. `docker compose down -v` deletes the Compose volumes, including the desktop's home directory and access code.
+Each Compose deployment provides one desktop session and one persistent home. Use separate deployments for separate workspaces.
 
 ## Verify a build
 
-Run `bash tests/smoke.sh` on a machine with Docker Engine and Compose. The smoke test creates an isolated project, checks the HTTP and VNC endpoints, and verifies persistence across container recreation.
+Run `bash tests/smoke.sh` on a Docker host. The test creates an isolated project, checks desktop startup and the browser WebSocket, and verifies home and access-code persistence across container replacement.
 
 ## License
 
-Cirrus Desk source is available under the MIT License. Bundled Debian packages retain their respective licenses.
+Cirrus Desk source is available under the [MIT License](LICENSE). Bundled Debian packages retain their respective licenses. The [project logo](docs/assets/logo.svg) is available as a vector asset.
