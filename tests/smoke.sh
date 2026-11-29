@@ -54,8 +54,8 @@ check_desktop() {
   '
   for (( attempt = 0; attempt < 15; attempt++ )); do
     if "${compose[@]}" exec -T desktop sh -c '
-      pgrep -ux cirrus xfwm4 >/dev/null &&
-      pgrep -ux cirrus xfce4-panel >/dev/null
+      pgrep --euid cirrus --exact xfwm4 >/dev/null &&
+      pgrep --euid cirrus --exact xfce4-panel >/dev/null
     '; then
       return
     fi
