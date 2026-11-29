@@ -1,0 +1,27 @@
+services:
+  desktop:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CIRRUS_PORT:-6080}:6080"
+    environment:
+      CIRRUS_GEOMETRY: "${CIRRUS_GEOMETRY:-1600x1000}"
+    volumes:
+      - home:/home/cirrus
+      - access:/var/lib/cirrus
+    shm_size: 1g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/cirrus-healthcheck"]
+      start_period: 25s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  home:
+  access:

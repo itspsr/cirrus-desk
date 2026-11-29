@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Run commands in the Linux workspace
+Icon=org.xfce.terminal
+Exec=xfce4-terminal
+TryExec=xfce4-terminal
+Terminal=false
+OnlyShowIn=XFCE;
+Categories=System;TerminalEmulator;

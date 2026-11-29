@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Comment=Browse and organize your workspace files
+Icon=system-file-manager
+Exec=thunar
+TryExec=thunar
+Terminal=false
+OnlyShowIn=XFCE;
+Categories=System;FileTools;FileManager;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Web Browser
+Comment=Browse the web with Firefox ESR
+Icon=firefox-esr
+Exec=firefox-esr
+TryExec=firefox-esr
+Terminal=false
+OnlyShowIn=XFCE;
+Categories=Network;WebBrowser;

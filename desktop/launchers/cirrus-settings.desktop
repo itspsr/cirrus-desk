@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Customize the desktop environment
+Icon=preferences-system
+Exec=xfce4-settings-manager
+TryExec=xfce4-settings-manager
+Terminal=false
+OnlyShowIn=XFCE;
+Categories=Settings;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Text Editor
+Comment=Edit text and source files in Mousepad
+Icon=org.xfce.mousepad
+Exec=mousepad
+TryExec=mousepad
+Terminal=false
+OnlyShowIn=XFCE;
+Categories=Utility;TextEditor;

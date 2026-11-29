@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cirrus Desk</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      color: #f3f8ff;
+      background: #0a1324;
+    }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 82% 14%, #28547480, transparent 55%),
+        radial-gradient(ellipse at 20% 90%, #113b4080, transparent 55%),
+        #0a1324;
+    }
+    main {
+      box-sizing: border-box;
+      width: min(530px, calc(100% - 2rem));
+      padding: clamp(1.5rem, 8vw, 3.5rem);
+      border: 1px solid #afc7e83d;
+      border-radius: 1.5rem;
+      background: #101c2edf;
+      box-shadow: 0 24px 80px #060b1466;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      letter-spacing: -.08em;
+    }
+    p {
+      max-width: 31ch;
+      margin: 1rem 0 1.65rem;
+      color: #c6d4e7;
+      line-height: 1.6;
+    }
+    a {
+      display: inline-block;
+      padding: .85rem 1.25rem;
+      border-radius: .7rem;
+      background: #a1eadd;
+      color: #0e282a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover { background: #bef9ee; }
+    a:focus-visible { outline: 3px solid #f3f8ff; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cirrus Desk</h1>
+    <p>Open your Linux desktop and enter your workspace access code when prompted.</p>
+    <a href="/vnc.html?autoconnect=1&amp;resize=scale">Open desktop</a>
+  </main>
+</body>
+</html>

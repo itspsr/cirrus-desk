@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!desktop/
+!desktop/**
+!runtime/
+!runtime/**

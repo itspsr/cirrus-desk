@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=App Finder
+Comment=Search for installed Linux applications
+Icon=system-search
+Exec=xfce4-appfinder
+TryExec=xfce4-appfinder
+Terminal=false
+OnlyShowIn=XFCE;
+Categories=Utility;
