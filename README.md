@@ -1,5 +1,7 @@
 # Cirrus Desk
 
+[Project overview](https://itspsr.github.io/work/cirrus-desk.html)
+
 ![Cirrus Desk. Your Linux desktop in a browser. Debian, XFCE, and noVNC.](docs/assets/banner.svg)
 
 Cirrus Desk is an open-source, self-hosted Linux desktop for the browser, built on Debian, XFCE, and noVNC. Use the XFCE dock to open real Linux apps, run commands on your server, and keep your projects in a persistent workspace.
