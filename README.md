@@ -2,17 +2,21 @@
 
 [Project overview](https://itspsr.github.io/work/cirrus-desk.html)
 
-![Cirrus Desk. Your Linux desktop in a browser. Debian, XFCE, and noVNC.](docs/assets/banner.svg)
+![Cirrus Desk v0.2 Workspace Anywhere release artwork](docs/assets/workspace-anywhere.webp)
 
 Cirrus Desk is an open-source, self-hosted Linux desktop for the browser, built on Debian, XFCE, and noVNC. Use the XFCE dock to open real Linux apps, run commands on your server, and keep your projects in a persistent workspace.
 
 [**Setup guide**](docs/setup.md) · [Remote access](docs/setup.md#remote-setup-over-ssh) · [Troubleshooting](docs/setup.md#troubleshoot-a-connection) · [Security](SECURITY.md) · [MIT License](LICENSE)
 
+## v0.2 Workspace Anywhere
+
+Use an [authenticated HTTPS link](docs/setup.md#optional-private-https-link) with your own domain, or connect over SSH. The new browser workspace reconnects after brief network drops, transfers files, and adds touch keyboard and modifier controls. The workspace assistant builds SSH commands, checks connectivity, and guides backups.
+
 ## See the workflow
 
 ![Animated walkthrough showing the Open desktop button, the noVNC password prompt, and the Linux terminal running pwd.](docs/assets/demo.gif)
 
-*Illustrated walkthrough of opening the workspace and using its terminal.*
+*Illustrated walkthrough of the classic noVNC client.*
 
 ## What you get
 
@@ -36,7 +40,7 @@ docker compose up --build --detach --wait --wait-timeout 90
 docker compose exec -T desktop cat /var/lib/cirrus/vnc-code
 ```
 
-If your browser is on the same computer, open [http://127.0.0.1:6080](http://127.0.0.1:6080). Click **Open desktop** and enter the displayed access code. For a remote server, follow the [SSH tunnel setup](docs/setup.md#remote-setup-over-ssh) first.
+If your browser is on the same computer, open [http://127.0.0.1:6080](http://127.0.0.1:6080). Enter the displayed access code and select **Connect**. For a remote server, follow the [SSH tunnel setup](docs/setup.md#remote-setup-over-ssh) first.
 
 ![How a local browser reaches Cirrus Desk through SSH and the host loopback port.](docs/assets/connection.svg)
 

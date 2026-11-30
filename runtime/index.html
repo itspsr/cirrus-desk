@@ -3,82 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:* ws://[::1]:*; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Cirrus Desk</title>
+  <link rel="stylesheet" href="/workspace.css">
+  <script src="/workspace.js" type="module"></script>
   <script src="/assistants.js" defer></script>
-  <style>
-    :root {
-      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-      color: #f3f8ff;
-      background: #0a1324;
-    }
-    body {
-      min-height: 100svh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(ellipse at 82% 14%, #28547480, transparent 55%),
-        radial-gradient(ellipse at 20% 90%, #113b4080, transparent 55%),
-        #0a1324;
-    }
-    main {
-      box-sizing: border-box;
-      width: min(610px, calc(100% - 2rem));
-      padding: clamp(1.5rem, 8vw, 3.5rem);
-      border: 1px solid #afc7e83d;
-      border-radius: 1.5rem;
-      background: #101c2edf;
-      box-shadow: 0 24px 80px #060b1466;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.4rem, 9vw, 4rem);
-      letter-spacing: -.08em;
-    }
-    p {
-      max-width: 31ch;
-      margin: 1rem 0 1.65rem;
-      color: #c6d4e7;
-      line-height: 1.6;
-    }
-    a {
-      display: inline-block;
-      padding: .85rem 1.25rem;
-      border-radius: .7rem;
-      background: #a1eadd;
-      color: #0e282a;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    a:hover { background: #bef9ee; }
-    details { margin-top: 1.75rem; border-top: 1px solid #afc7e83d; padding-top: 1.1rem; }
-    summary { cursor: pointer; font-weight: 700; }
-    .assistants { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
-    button { font: inherit; color: inherit; cursor: pointer; background: #203851; border: 1px solid #50718b; border-radius: .55rem; padding: .55rem .7rem; }
-    button:hover { background: #304b66; }
-    button:disabled { cursor: wait; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; line-height: 1.55; color: #c6d4e7; }
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #f3f8ff; outline-offset: 4px; }
-  </style>
 </head>
 <body>
+  <header>
+    <a class="brand" href="/">Cirrus Desk</a>
+    <span id="session-status" role="status">Checking workspace…</span>
+  </header>
   <main>
-    <h1>Cirrus Desk</h1>
-    <p>Open your Linux desktop and enter your workspace access code when prompted.</p>
-    <a href="/vnc.html?autoconnect=1&amp;resize=scale">Open desktop</a>
-    <details>
-      <summary>Workspace assistants</summary>
-      <div class="assistants">
-        <button type="button" id="setup">Setup guide</button>
-        <button type="button" id="connection">Connection check</button>
-        <button type="button" id="security">Security checklist</button>
+    <section class="viewer" aria-label="Linux desktop">
+      <div class="toolbar">
+        <form id="connect-form">
+          <label for="access-code">Workspace access code</label>
+          <input id="access-code" type="password" required maxlength="8" autocomplete="off" spellcheck="false">
+          <button type="submit" class="primary">Connect</button>
+          <button type="button" id="disconnect" disabled>Disconnect</button>
+        </form>
+        <div class="keys" aria-label="Desktop keys">
+          <button type="button" id="fullscreen">Fullscreen</button>
+          <button type="button" data-modifier="Control" aria-pressed="false">Ctrl</button>
+          <button type="button" data-modifier="Alt" aria-pressed="false">Alt</button>
+          <button type="button" data-key="Escape">Esc</button>
+          <button type="button" data-key="Tab">Tab</button>
+          <button type="button" id="toggle-keyboard" aria-expanded="false" aria-controls="touch-keyboard">Touch keyboard</button>
+        </div>
+        <form id="touch-keyboard" hidden>
+          <label for="touch-text">Type remotely</label>
+          <input id="touch-text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit">Send text</button>
+        </form>
       </div>
-      <pre id="assistant-output" role="status" aria-live="polite"></pre>
-    </details>
+      <div id="screen"></div>
+      <a href="/vnc.html?autoconnect=1&amp;resize=scale">Open classic noVNC client</a>
+    </section>
+    <aside>
+      <section aria-labelledby="files-title">
+        <h2 id="files-title">File transfer</h2>
+        <p>Files go to <strong>Cirrus Transfers</strong> in your Linux home. Up to 50 MiB per file.</p>
+        <label id="drop-area" for="upload">Drop files here or choose files</label>
+        <input type="file" id="upload" multiple>
+        <button type="button" id="refresh-files">Refresh files</button>
+        <p id="file-status" role="status"></p>
+        <ul id="file-list"></ul>
+      </section>
+      <section aria-labelledby="assistants-title">
+        <h2 id="assistants-title">Workspace assistant</h2>
+        <label for="ssh-host">SSH destination</label>
+        <input id="ssh-host" placeholder="you@server.example" spellcheck="false">
+        <label for="ssh-port">Workspace port on server</label>
+        <input id="ssh-port" type="number" min="1" max="65535" value="6080">
+        <div class="assistant-actions">
+          <button type="button" id="setup">Build SSH command</button>
+          <button type="button" id="connection">Run diagnostics</button>
+          <button type="button" id="security">Backup steps</button>
+        </div>
+        <pre id="assistant-output" role="status"></pre>
+      </section>
+    </aside>
   </main>
 </body>
 </html>

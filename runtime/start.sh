@@ -69,8 +69,7 @@ x11vnc -display "$DISPLAY" -auth "$XAUTHORITY" -localhost -noipv6 \
     -safer -desktop 'Cirrus Desk' &
 children+=("$!")
 
-PYTHONPATH=/usr/local/lib/cirrus websockify --web=/usr/share/novnc --file-only \
-    --auth-plugin=cirrus_origin.LoopbackOrigin 0.0.0.0:6080 127.0.0.1:5900 &
+python3 /usr/local/lib/cirrus/cirrus_gateway.py &
 children+=("$!")
 
 exit_status=0

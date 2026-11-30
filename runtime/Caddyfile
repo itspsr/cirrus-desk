@@ -1,0 +1,12 @@
+{$CIRRUS_DOMAIN} {
+    basic_auth {
+        cirrus {$CIRRUS_PASSWORD_HASH}
+    }
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        Cache-Control "no-store"
+    }
+    reverse_proxy desktop:6080 {
+        header_up -Authorization
+    }
+}

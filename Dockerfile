@@ -19,8 +19,8 @@ RUN sh /tmp/cirrus-desktop/install.sh && rm -rf /tmp/cirrus-desktop
 
 COPY --chmod=0755 runtime/start.sh /usr/local/bin/cirrus-start
 COPY --chmod=0755 runtime/healthcheck.sh /usr/local/bin/cirrus-healthcheck
-COPY runtime/index.html runtime/assistants.js /usr/share/novnc/
-COPY runtime/cirrus_origin.py /usr/local/lib/cirrus/cirrus_origin.py
+COPY runtime/index.html runtime/assistants.js runtime/workspace.js runtime/workspace.css /usr/share/novnc/
+COPY runtime/cirrus_origin.py runtime/cirrus_gateway.py /usr/local/lib/cirrus/
 
 ENV HOME=/home/cirrus \
     LANG=C.UTF-8 \

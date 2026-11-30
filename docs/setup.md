@@ -34,7 +34,7 @@ The first build downloads Debian packages. The wait timeout applies to service r
 docker compose exec -T desktop cat /var/lib/cirrus/vnc-code
 ```
 
-Open [http://127.0.0.1:6080](http://127.0.0.1:6080), click **Open desktop**, and enter the code in the noVNC password prompt. You can then use the dock to open the file manager, browser, terminal, editor, application finder, and settings.
+Open [http://127.0.0.1:6080](http://127.0.0.1:6080), enter the access code, and select **Connect**. You can then use the dock to open the file manager, browser, terminal, editor, application finder, and settings.
 
 ## Remote setup over SSH
 
@@ -47,9 +47,40 @@ Open [http://127.0.0.1:6080](http://127.0.0.1:6080), click **Open desktop**, and
    ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:6080:127.0.0.1:6080 you@your-server
    ```
 
-3. On your computer, open [http://127.0.0.1:6080](http://127.0.0.1:6080), click **Open desktop**, and enter the access code from the server.
+3. On your computer, open [http://127.0.0.1:6080](http://127.0.0.1:6080), enter the access code from the server, and select **Connect**.
 
 SSH authenticates the remote connection and encrypts traffic between your computer and the server. Keep the published browser port bound to the host's loopback address. The workspace access code is an additional desktop prompt. Open the desktop from its loopback URL in the browser. The WebSocket gateway requires the browser origin to match that loopback address and port.
+
+## Optional private HTTPS link
+
+For a bookmarked URL, point a DNS name you control at the Docker host and allow inbound TCP ports 80 and 443. The bundled Caddy configuration obtains and renews HTTPS certificates and requires a browser login before serving the workspace. Use a unique, strong password for that login. The desktop asks for its separate VNC access code after you connect.
+
+Generate the password hash interactively on the Docker host.
+
+```sh
+docker run --rm -it caddy:2.11-alpine caddy hash-password
+```
+
+Add these settings to the repository's `.env` file. Use your domain and paste the generated bcrypt hash inside single quotes.
+
+```dotenv
+CIRRUS_DOMAIN=desk.example.com
+CIRRUS_PASSWORD_HASH='<paste the generated bcrypt hash here>'
+```
+
+```sh
+chmod 600 .env
+docker compose -f compose.yaml -f compose.https.yaml up --build -d --wait
+```
+
+Open your configured HTTPS domain. Sign in as `cirrus` with the password you hashed, then use the workspace access code from the local setup. The link identifies the workspace and requires both credentials. When maintaining this deployment, include both Compose files in each command. Use SSH-only mode on hosts where you cannot expose the two HTTPS service ports.
+
+## Use the browser workspace
+
+- **Reconnect** retries a dropped connection up to five times. The access code stays in the page's memory while reconnecting. Closing the tab leaves the Linux desktop running. Reopening the page requires the code again.
+- **File transfer** accepts dropped files or the file picker. Files appear under `~/Cirrus Transfers`. Select a filename to download it. Files are limited to 50 MiB and names to 128 ASCII letters, numbers, spaces, dots, underscores, and hyphens. Start each name with a letter or number. Existing files are preserved.
+- **Touch controls** scale the desktop to the screen. Use the Fullscreen button where supported, tap Ctrl or Alt to hold and release a modifier, and open Touch keyboard to send text from a phone keyboard.
+- **Workspace assistant** builds an SSH command, checks gateway reachability, and shows backup commands you can review and run yourself.
 
 ## Configure the port and resolution
 
@@ -113,7 +144,7 @@ docker compose exec -T desktop cat /var/lib/cirrus/vnc-code
 
 ## Troubleshoot a connection
 
-On the Cirrus Desk start page, open **Workspace assistants** and select **Connection check** to check whether the noVNC page is reachable. Use **Open desktop** to test the desktop session and access code.
+On the Cirrus Desk start page, select **Run diagnostics** to check gateway and VNC listener reachability. Select **Connect** with your access code to verify the desktop session.
 
 | Symptom | What to check |
 | --- | --- |

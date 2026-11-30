@@ -1,0 +1,30 @@
+services:
+  desktop:
+    environment:
+      CIRRUS_DOMAIN: "${CIRRUS_DOMAIN:?Set CIRRUS_DOMAIN}"
+  https:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    environment:
+      CIRRUS_DOMAIN: "${CIRRUS_DOMAIN:?Set CIRRUS_DOMAIN}"
+      CIRRUS_PASSWORD_HASH: "${CIRRUS_PASSWORD_HASH:?Set CIRRUS_PASSWORD_HASH}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./runtime/Caddyfile:/etc/caddy/Caddyfile:ro
+      - https-data:/data
+      - https-config:/config
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    depends_on:
+      desktop:
+        condition: service_healthy
+
+volumes:
+  https-data:
+  https-config:
