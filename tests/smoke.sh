@@ -43,7 +43,7 @@ check_desktop() {
   test -n "$homepage"
   [[ "$homepage" == *vnc.html* ]]
   [[ "$homepage" == *workspace.js* ]]
-  python3 tests/check-transfer.py "$CIRRUS_PORT"
+  "${compose[@]}" exec -T desktop cat /var/lib/cirrus/vnc-code | python3 tests/check-transfer.py "$CIRRUS_PORT"
   client=$(curl --noproxy '*' --fail --silent --show-error --max-time 10 "$root/vnc.html")
   [[ "$client" == *noVNC* ]]
   python3 tests/check-rfb.py "$CIRRUS_PORT" /websockify
@@ -77,7 +77,7 @@ old_access=$("${compose[@]}" exec -T desktop sha256sum /var/lib/cirrus/vnc-code)
 "${compose[@]}" up --detach --force-recreate --wait --wait-timeout 90
 new_container=$("${compose[@]}" ps -q desktop)
 test "$old_container" != "$new_container"
-curl -fsS -H "X-Cirrus-Request: 1" "http://127.0.0.1:$CIRRUS_PORT/api/download?name=smoke.txt" | cmp - <(printf "cirrus transfer")
+"${compose[@]}" exec -T desktop cmp "/home/cirrus/Cirrus Transfers/smoke.txt" - < <(printf "cirrus transfer")
 check_desktop
 test "$("${compose[@]}" exec -T desktop sh -eu -c 'cat "$HOME/.cirrus-smoke-marker"')" = "$project"
 test "$("${compose[@]}" exec -T desktop sha256sum /var/lib/cirrus/vnc-code)" = "$old_access"

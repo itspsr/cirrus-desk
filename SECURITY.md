@@ -6,4 +6,4 @@ A WebSocket origin check protects browser connections. SSH and the VNC access co
 
 Report suspected vulnerabilities using [GitHub private vulnerability reporting](https://github.com/itspsr/cirrus-desk/security/advisories/new) if enabled. Include affected versions, expected and observed behavior, and relevant logs with credentials removed. For a general question without sensitive technical details, use a GitHub issue.
 
-The optional HTTPS gateway authenticates requests before forwarding them. Browser file transfers are scoped to the dedicated Cirrus Transfers directory, limited to 50 MiB per file, and reject symlinks and overwrites.
+The optional HTTPS gateway authenticates requests before forwarding them. Browser transfers require the current desktop access code and are scoped to the dedicated Cirrus Transfers directory, limited to 50 MiB per file, and reject symlinks and overwrites.

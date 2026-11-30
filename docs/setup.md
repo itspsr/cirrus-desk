@@ -78,7 +78,7 @@ Open your configured HTTPS domain. Sign in as `cirrus` with the password you has
 ## Use the browser workspace
 
 - **Reconnect** retries a dropped connection up to five times. The access code stays in the page's memory while reconnecting. Closing the tab leaves the Linux desktop running. Reopening the page requires the code again.
-- **File transfer** accepts dropped files or the file picker. Files appear under `~/Cirrus Transfers`. Select a filename to download it. Files are limited to 50 MiB and names to 128 ASCII letters, numbers, spaces, dots, underscores, and hyphens. Start each name with a letter or number. Existing files are preserved.
+- **File transfer** becomes available after you connect with the workspace access code. It accepts dropped files or the file picker. Files appear under `~/Cirrus Transfers`. Select a filename to download it. Files are limited to 50 MiB and names to 128 ASCII letters, numbers, spaces, dots, underscores, and hyphens. Start each name with a letter or number. Existing files are preserved.
 - **Touch controls** scale the desktop to the screen. Use the Fullscreen button where supported, tap Ctrl or Alt to hold and release a modifier, and open Touch keyboard to send text from a phone keyboard.
 - **Workspace assistant** builds an SSH command, checks gateway reachability, and shows backup commands you can review and run yourself.
 

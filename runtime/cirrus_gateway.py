@@ -1,6 +1,7 @@
 """Serve the desktop and a bounded, same-origin file drop."""
 
 import contextlib
+import hmac
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ from websockify.websocketproxy import ProxyRequestHandler, WebSocketProxy
 from cirrus_origin import BrowserOrigin, browser_origin_allowed
 
 
+ACCESS_FILE = Path("/var/lib/cirrus/vnc-code")
 TRANSFER_DIR = Path.home() / "Cirrus Transfers"
 MAX_BYTES = 50 * 1024 * 1024
 MAX_LIST = 200
@@ -44,7 +46,7 @@ class CirrusHandler(ProxyRequestHandler):
         if not self.path.startswith("/api/"):
             return super().do_GET()
         route = urlsplit(self.path)
-        if not self.api_allowed():
+        if not self.api_allowed(require_code=route.path != "/api/status"):
             return
         if route.path == "/api/status":
             try:
@@ -69,7 +71,7 @@ class CirrusHandler(ProxyRequestHandler):
         route = urlsplit(self.path)
         if route.path != "/api/upload":
             return self.send_error(404)
-        if not self.api_allowed(write=True):
+        if not self.api_allowed(write=True, require_code=True):
             return
         name = self.request_name(route)
         if not name:
@@ -92,13 +94,25 @@ class CirrusHandler(ProxyRequestHandler):
             return self.send_error(500, "Could not save file")
         return self.send_json({"name": name}, status=201)
 
-    def api_allowed(self, *, write=False):
+    def api_allowed(self, *, write=False, require_code=False):
         valid = self.headers.get_all("X-Cirrus-Request", []) == ["1"]
         if write:
             valid = valid and browser_origin_allowed(self.headers)
         if not valid:
             self.send_error(403, "A same-origin workspace request is required")
-        return valid
+            return False
+        if not require_code:
+            return True
+        supplied = self.headers.get_all("X-Cirrus-Access", [])
+        try:
+            expected = ACCESS_FILE.read_bytes().strip()
+        except OSError:
+            self.send_error(503, "Access code unavailable")
+            return False
+        if len(supplied) != 1 or not hmac.compare_digest(supplied[0].encode(), expected):
+            self.send_error(403, "A current workspace access code is required")
+            return False
+        return True
 
     @staticmethod
     def request_name(route):

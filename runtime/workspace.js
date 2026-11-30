@@ -37,6 +37,7 @@ function stop(message) {
   connected = false;
   password = "";
   enableKeys(false);
+  enableFiles(false);
   disconnect.disabled = true;
   status.textContent = message;
   previous?.disconnect();
@@ -54,6 +55,8 @@ function connect() {
     retries = 0;
     status.textContent = "Connected";
     enableKeys(true);
+    enableFiles(true);
+    refresh();
   });
   current.addEventListener("securityfailure", () => {
     if (session === current) stop("Access code rejected. Enter your current code.");
@@ -69,6 +72,7 @@ function connect() {
     session = null;
     connected = false;
     enableKeys(false);
+    enableFiles(false);
     if (retries >= 5) {
       stop("Connection lost. Enter your access code to try again.");
       return;
@@ -135,9 +139,9 @@ keyboard.addEventListener("submit", event => {
 });
 
 async function request(path, options = {}) {
-  const response = await fetch(path, {
-    ...options, cache: "no-store", headers: { "X-Cirrus-Request": "1" },
-  });
+  const headers = { "X-Cirrus-Request": "1" };
+  if (path !== "/api/status" && password) headers["X-Cirrus-Access"] = password;
+  const response = await fetch(path, { ...options, cache: "no-store", headers });
   if (!response.ok) throw new Error(String(response.status));
   return response;
 }
@@ -146,7 +150,17 @@ const fileStatus = document.querySelector("#file-status");
 const fileList = document.querySelector("#file-list");
 const upload = document.querySelector("#upload");
 const drop = document.querySelector("#drop-area");
+const refreshButton = document.querySelector("#refresh-files");
 let uploading = false;
+
+function enableFiles(enabled) {
+  upload.disabled = !enabled || uploading;
+  refreshButton.disabled = !enabled;
+  if (!enabled) {
+    fileList.replaceChildren();
+    fileStatus.textContent = "Connect to the desktop to transfer files.";
+  }
+}
 
 async function refresh() {
   try {
@@ -177,14 +191,14 @@ async function refresh() {
       row.append(button);
       return row;
     });
-    fileList.replaceChildren(...entries);
+    if (connected) fileList.replaceChildren(...entries);
   } catch {
     fileStatus.textContent = "Could not load workspace files.";
   }
 }
 
 async function sendFiles(files) {
-  if (uploading || files.length === 0) return;
+  if (!connected || uploading || files.length === 0) return;
   uploading = true;
   upload.disabled = true;
   const results = [];
@@ -204,7 +218,7 @@ async function sendFiles(files) {
     fileStatus.textContent = results.join(" ");
   } finally {
     uploading = false;
-    upload.disabled = false;
+    upload.disabled = !connected;
     upload.value = "";
   }
 }
@@ -219,10 +233,10 @@ drop.addEventListener("drop", event => {
   drop.classList.remove("drop-active");
   sendFiles(Array.from(event.dataTransfer.files));
 });
-document.querySelector("#refresh-files").addEventListener("click", refresh);
+refreshButton.addEventListener("click", refresh);
 
 enableKeys(false);
-refresh();
+enableFiles(false);
 request("/api/status", { signal: AbortSignal.timeout(5000) })
   .then(() => { if (!session && !password) status.textContent = "Desktop ready. Enter your access code."; })
   .catch(() => { if (!session && !password) status.textContent = "Desktop status unavailable."; });
